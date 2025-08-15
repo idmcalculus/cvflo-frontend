@@ -1,3 +1,4 @@
+import React from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '../lib/api';
 import { useCVStore } from '../stores/cvStore';
@@ -12,13 +13,15 @@ export const useCV = (id?: string) => {
     queryKey: ['cv', id],
     queryFn: () => id ? apiClient.getCV(id) : null,
     enabled: !!id,
-    onSuccess: (data) => {
-      if (data) {
-        setCurrentCV(data);
-        markClean();
-      }
-    },
   });
+
+  // Handle data changes using useEffect instead of deprecated onSuccess
+  React.useEffect(() => {
+    if (query.data) {
+      setCurrentCV(query.data);
+      markClean();
+    }
+  }, [query.data, setCurrentCV, markClean]);
 
   const createMutation = useMutation({
     mutationFn: (data: Partial<CV>) => apiClient.createCV(data),

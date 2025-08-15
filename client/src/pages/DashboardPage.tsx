@@ -22,11 +22,22 @@ import { useCVs } from '../hooks/useCV';
 import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import Input from '../components/ui/Input';
+import QueryErrorFallback from '../components/QueryErrorFallback';
 
 const DashboardPage = () => {
   const { t } = useTranslation();
   const { user } = useAuthStore();
-  const { data: cvsData, isLoading } = useCVs();
+  const { data: cvsData, isLoading, error } = useCVs();
+
+  if (error) {
+    return (
+      <div className="min-h-screen p-4 lg:p-8">
+        <div className="max-w-7xl mx-auto">
+          <QueryErrorFallback error={error} queryKey={['cvs', 1, 10]} />
+        </div>
+      </div>
+    );
+  }
 
   const stats = [
     {
