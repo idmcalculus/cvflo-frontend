@@ -1,0 +1,337 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "update": "Update",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "export": "Export",
+    "import": "Import",
+    "download": "Download",
+    "upload": "Upload",
+    "preview": "Preview",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "close": "Close",
+    "open": "Open",
+    "view": "View",
+    "add": "Add",
+    "remove": "Remove",
+    "copy": "Copy",
+    "paste": "Paste",
+    "cut": "Cut",
+    "undo": "Undo",
+    "redo": "Redo",
+    "select": "Select",
+    "selectAll": "Select All",
+    "clear": "Clear",
+    "reset": "Reset",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK",
+    "error": "Error",
+    "success": "Success",
+    "warning": "Warning",
+    "info": "Information"
+  },
+  "navigation": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "settings": "Settings",
+    "cvs": "CVs",
+    "templates": "Templates",
+    "newCV": "New CV",
+    "help": "Help",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "auto": "Auto"
+  },
+  "auth": {
+    "login": "Sign In",
+    "logout": "Sign Out",
+    "register": "Sign Up",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "fullName": "Full Name",
+    "emailPlaceholder": "Enter your email",
+    "passwordPlaceholder": "Enter your password",
+    "confirmPasswordPlaceholder": "Confirm your password",
+    "firstNamePlaceholder": "Enter your first name",
+    "lastNamePlaceholder": "Enter your last name",
+    "welcomeBack": "Welcome Back",
+    "createAccount": "Create Account",
+    "loginSubtitle": "Sign in to your account to continue",
+    "registerSubtitle": "Create a new account to get started",
+    "forgotPassword": "Forgot Password?",
+    "rememberMe": "Remember me",
+    "noAccount": "Don't have an account?",
+    "alreadyHaveAccount": "Already have an account?",
+    "agreeToTerms": "I agree to the",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "and": "and",
+    "loginSuccess": "Successfully signed in!",
+    "loginError": "Failed to sign in. Please check your credentials.",
+    "registerSuccess": "Account created successfully!",
+    "registerError": "Failed to create account. Please try again.",
+    "logoutSuccess": "Successfully signed out",
+    "passwordWeak": "Weak",
+    "passwordFair": "Fair",
+    "passwordGood": "Good",
+    "passwordStrong": "Strong",
+    "passwordVeryStrong": "Very Strong",
+    "demoCredentials": "Demo Credentials (for testing)"
+  },
+  "home": {
+    "hero": {
+      "title": {
+        "line1": "Create Your Perfect",
+        "line2": "Professional CV"
+      },
+      "subtitle": "Build stunning, professional CVs in minutes with our modern, mobile-first CV builder. Choose from beautiful templates and export high-quality PDFs.",
+      "getStarted": "Get Started Free",
+      "dashboard": "Go to Dashboard",
+      "createCV": "Create New CV"
+    },
+    "stats": {
+      "users": "Active Users",
+      "cvs": "CVs Created",
+      "downloads": "PDF Downloads",
+      "rating": "User Rating"
+    },
+    "features": {
+      "title": "Everything You Need to Succeed",
+      "subtitle": "Powerful features designed to help you create professional CVs that stand out from the crowd.",
+      "professional": {
+        "title": "Professional Templates",
+        "description": "Choose from 6 carefully designed templates that follow industry standards and best practices."
+      },
+      "fast": {
+        "title": "Lightning Fast",
+        "description": "Create and edit your CV with real-time preview and instant auto-save functionality."
+      },
+      "multilingual": {
+        "title": "Multi-Language Support",
+        "description": "Available in 5 languages with proper RTL support for Arabic and Hebrew."
+      },
+      "mobile": {
+        "title": "Mobile Optimized",
+        "description": "Fully responsive design that works perfectly on phones, tablets, and desktops."
+      },
+      "export": {
+        "title": "High-Quality Export",
+        "description": "Generate beautiful PDF files with professional formatting and typography."
+      },
+      "templates": {
+        "title": "Beautiful Templates",
+        "description": "Modern, classic, and creative designs to match your personality and industry."
+      }
+    },
+    "templates": {
+      "title": "Beautiful CV Templates",
+      "subtitle": "Choose from our collection of professionally designed templates, each optimized for different industries and career levels.",
+      "viewAll": "View All Templates"
+    },
+    "cta": {
+      "title": "Ready to Build Your Perfect CV?",
+      "subtitle": "Join thousands of professionals who have already created their dream CVs with our platform.",
+      "getStarted": "Start Building Now",
+      "viewTemplates": "Browse Templates"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back, {{name}}!",
+    "stats": {
+      "totalCVs": "Total CVs",
+      "downloads": "Downloads",
+      "views": "Views",
+      "templates": "Templates Used"
+    },
+    "recentCVs": "Recent CVs",
+    "quickActions": "Quick Actions",
+    "createNewCV": "Create New CV",
+    "uploadCV": "Upload CV",
+    "browseTemplates": "Browse Templates",
+    "viewAnalytics": "View Analytics",
+    "noCVs": "No CVs yet",
+    "noCVsSubtext": "Create your first professional CV to get started",
+    "getStarted": "Get Started"
+  },
+  "cv": {
+    "title": "CV Builder",
+    "sections": {
+      "personalInfo": "Personal Information",
+      "workExperience": "Work Experience",
+      "education": "Education",
+      "skills": "Skills",
+      "projects": "Projects",
+      "languages": "Languages",
+      "references": "References",
+      "customSections": "Custom Sections"
+    },
+    "personalInfo": {
+      "fullName": "Full Name",
+      "email": "Email",
+      "phone": "Phone",
+      "location": "Location",
+      "website": "Website",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "summary": "Professional Summary"
+    },
+    "workExperience": {
+      "position": "Position",
+      "company": "Company",
+      "location": "Location",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "current": "Current Position",
+      "description": "Description",
+      "achievements": "Key Achievements"
+    },
+    "education": {
+      "degree": "Degree",
+      "institution": "Institution",
+      "location": "Location",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "current": "Currently Studying",
+      "gpa": "GPA",
+      "description": "Description"
+    },
+    "skills": {
+      "name": "Skill Name",
+      "level": "Proficiency Level",
+      "category": "Category",
+      "levels": {
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "advanced": "Advanced",
+        "expert": "Expert"
+      }
+    },
+    "projects": {
+      "name": "Project Name",
+      "description": "Description",
+      "technologies": "Technologies Used",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "url": "Project URL",
+      "github": "GitHub Repository"
+    },
+    "languages": {
+      "name": "Language",
+      "proficiency": "Proficiency Level",
+      "levels": {
+        "basic": "Basic",
+        "conversational": "Conversational",
+        "professional": "Professional",
+        "native": "Native"
+      }
+    },
+    "references": {
+      "name": "Name",
+      "position": "Position",
+      "company": "Company",
+      "email": "Email",
+      "phone": "Phone",
+      "relationship": "Relationship"
+    },
+    "actions": {
+      "addSection": "Add Section",
+      "removeSection": "Remove Section",
+      "addItem": "Add Item",
+      "removeItem": "Remove Item",
+      "moveUp": "Move Up",
+      "moveDown": "Move Down",
+      "duplicate": "Duplicate",
+      "save": "Save Changes",
+      "preview": "Preview",
+      "generatePDF": "Generate PDF",
+      "switchTemplate": "Switch Template"
+    }
+  },
+  "templates": {
+    "title": "CV Templates",
+    "subtitle": "Choose from our professionally designed templates",
+    "categories": {
+      "all": "All Templates",
+      "classic": "Classic",
+      "modern": "Modern",
+      "creative": "Creative",
+      "professional": "Professional",
+      "academic": "Academic"
+    },
+    "useTemplate": "Use Template",
+    "preview": "Preview",
+    "customize": "Customize"
+  },
+  "pdf": {
+    "generating": "Generating PDF...",
+    "generatingSubtext": "This may take a few seconds",
+    "generated": "PDF Generated Successfully!",
+    "downloadReady": "Your PDF is ready for download",
+    "download": "Download PDF",
+    "preview": "Preview PDF",
+    "error": "Failed to Generate PDF",
+    "errorSubtext": "Please try again or contact support",
+    "retry": "Retry"
+  },
+  "profile": {
+    "title": "Profile Settings",
+    "personalInfo": "Personal Information",
+    "accountSettings": "Account Settings",
+    "preferences": "Preferences",
+    "security": "Security",
+    "changePassword": "Change Password",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmNewPassword": "Confirm New Password",
+    "updateProfile": "Update Profile",
+    "deleteAccount": "Delete Account",
+    "dangerZone": "Danger Zone"
+  },
+  "settings": {
+    "title": "Settings",
+    "general": "General",
+    "appearance": "Appearance",
+    "language": "Language",
+    "notifications": "Notifications",
+    "privacy": "Privacy",
+    "account": "Account",
+    "autoSave": "Auto-save",
+    "autoSaveDescription": "Automatically save changes while editing",
+    "animations": "Animations",
+    "animationsDescription": "Enable smooth animations and transitions",
+    "theme": "Theme",
+    "themeDescription": "Choose your preferred color scheme"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Network error. Please check your connection.",
+    "unauthorized": "You are not authorized to perform this action.",
+    "forbidden": "Access denied.",
+    "notFound": "The requested resource was not found.",
+    "validation": "Please check your input and try again.",
+    "server": "Server error. Please try again later.",
+    "timeout": "Request timed out. Please try again."
+  }
+}

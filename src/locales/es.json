@@ -1,0 +1,48 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "create": "Crear",
+    "update": "Actualizar"
+  },
+  "navigation": {
+    "home": "Inicio",
+    "dashboard": "Panel",
+    "profile": "Perfil",
+    "settings": "Configuración",
+    "cvs": "CVs",
+    "templates": "Plantillas",
+    "newCV": "Nuevo CV",
+    "help": "Ayuda"
+  },
+  "theme": {
+    "light": "Claro",
+    "dark": "Oscuro",
+    "auto": "Automático"
+  },
+  "auth": {
+    "login": "Iniciar Sesión",
+    "logout": "Cerrar Sesión",
+    "register": "Registrarse",
+    "email": "Correo Electrónico",
+    "password": "Contraseña",
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "welcomeBack": "Bienvenido de Vuelta",
+    "createAccount": "Crear Cuenta",
+    "loginSubtitle": "Inicia sesión en tu cuenta para continuar",
+    "registerSubtitle": "Crea una nueva cuenta para comenzar"
+  },
+  "home": {
+    "hero": {
+      "title": {
+        "line1": "Crea tu",
+        "line2": "CV Profesional Perfecto"
+      },
+      "subtitle": "Construye CVs profesionales impresionantes en minutos con nuestro creador de CV moderno y móvil. Elige entre hermosas plantillas y exporta PDFs de alta calidad."
+    }
+  }
+}
