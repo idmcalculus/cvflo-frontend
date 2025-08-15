@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link, Navigate, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -25,6 +25,7 @@ const LoginPage = () => {
   const { t } = useTranslation();
   const { login, isAuthenticated, isLoading } = useAuthStore();
   const location = useLocation();
+  const navigate = useNavigate();
   
   const from = location.state?.from?.pathname || '/dashboard';
 
@@ -45,6 +46,14 @@ const LoginPage = () => {
       await login(data.email, data.password);
       toast.success(t('auth.loginSuccess'));
     } catch (error: any) {
+      // Check if this is an email verification error
+      if (error.code === 'EMAIL_NOT_VERIFIED') {
+        toast.error('Please verify your email address to continue');
+        // Redirect to email confirmation page with the email
+        navigate(`/email-confirmation?email=${encodeURIComponent(error.email || data.email)}`);
+        return;
+      }
+      
       toast.error(error.message || t('auth.loginError'));
     }
   };

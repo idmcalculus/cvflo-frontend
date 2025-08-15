@@ -76,12 +76,20 @@ class APIClient {
           }
         }
 
-        throw new APIError(
+        const apiError = new APIError(
           errorData.message || errorData.detail || `HTTP ${response.status}`,
           response.status,
           errorData.code,
           errorData.details
         );
+        
+        // Handle email verification errors from backend
+        if (errorData.code === 'EMAIL_NOT_VERIFIED' || errorData.message?.toLowerCase().includes('email not verified')) {
+          (apiError as any).code = 'EMAIL_NOT_VERIFIED';
+          (apiError as any).email = errorData.email || errorData.details?.email;
+        }
+        
+        throw apiError;
       }
 
       if (response.status === 204) {

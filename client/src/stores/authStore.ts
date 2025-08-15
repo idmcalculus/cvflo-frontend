@@ -30,6 +30,17 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true });
         try {
           const response = await apiClient.login({ email, password });
+          
+          // Check if email is verified
+          if (!response.user.is_email_verified) {
+            set({ isLoading: false });
+            // Create a custom error with email for verification page
+            const emailVerificationError = new Error('Email not verified');
+            (emailVerificationError as any).code = 'EMAIL_NOT_VERIFIED';
+            (emailVerificationError as any).email = response.user.email;
+            throw emailVerificationError;
+          }
+          
           set({
             user: response.user,
             isAuthenticated: true,
@@ -45,6 +56,17 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true });
         try {
           const response = await apiClient.register(data);
+          
+          // Check if email verification is required
+          if (response.user && !response.user.is_email_verified) {
+            set({ isLoading: false });
+            // Create a custom error with email for verification page
+            const emailVerificationError = new Error('Email verification required');
+            (emailVerificationError as any).code = 'EMAIL_VERIFICATION_REQUIRED';
+            (emailVerificationError as any).email = response.user.email;
+            throw emailVerificationError;
+          }
+          
           set({
             user: response.user,
             isAuthenticated: true,

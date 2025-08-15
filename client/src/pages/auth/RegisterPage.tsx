@@ -59,9 +59,16 @@ const RegisterPage = () => {
         email: data.email,
         password: data.password,
       });
-      // Redirect to email confirmation page
-      navigate(`/email-confirmation?email=${encodeURIComponent(data.email)}`);
+      toast.success(t('auth.registerSuccess'));
     } catch (error: any) {
+      // Check if this is an email verification required error
+      if (error.code === 'EMAIL_VERIFICATION_REQUIRED') {
+        toast.success('Account created! Please verify your email address to continue');
+        // Redirect to email confirmation page with the email
+        navigate(`/email-confirmation?email=${encodeURIComponent(error.email || data.email)}`);
+        return;
+      }
+      
       toast.error(error.message || t('auth.registerError'));
     }
   };
