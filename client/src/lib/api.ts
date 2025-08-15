@@ -108,33 +108,57 @@ class APIClient {
 
   // Authentication methods
   async login(credentials: LoginCredentials): Promise<{ user: User; token: string }> {
-    const response = await this.request<{ user: User; token: string }>(
-      '/api/v1/auth/login/',
-      {
-        method: 'POST',
-        body: JSON.stringify(credentials),
-      }
-    );
+    const response = await this.request<{
+      success: boolean;
+      data: {
+        user: User;
+        access_token: string;
+        refresh_token: string;
+        expires_in: number;
+        token_type: string;
+      };
+      message: string;
+    }>('/api/v1/auth/login/', {
+      method: 'POST',
+      body: JSON.stringify(credentials),
+    });
     
-    this.setToken(response.token);
-    return response;
+    this.setToken(response.data.access_token);
+    return {
+      user: response.data.user,
+      token: response.data.access_token
+    };
   }
 
   async register(credentials: RegisterCredentials): Promise<{ user: User; token: string }> {
-    const response = await this.request<{ user: User; token: string }>(
-      '/api/v1/auth/register/',
-      {
-        method: 'POST',
-        body: JSON.stringify(credentials),
-      }
-    );
+    const response = await this.request<{
+      success: boolean;
+      data: {
+        user: User;
+        verification_sent?: boolean;
+      };
+      message: string;
+    }>('/api/v1/auth/register/', {
+      method: 'POST',
+      body: JSON.stringify(credentials),
+    });
     
-    this.setToken(response.token);
-    return response;
+    // Registration might not return a token immediately if email verification is required
+    return {
+      user: response.data.user,
+      token: '' // Will be set after email verification or immediate login
+    };
   }
 
   async getProfile(): Promise<User> {
-    return this.request<User>('/api/v1/auth/profile/');
+    const response = await this.request<{
+      success: boolean;
+      data: {
+        user: User;
+      };
+    }>('/api/v1/auth/profile/');
+    
+    return response.data.user;
   }
 
   async changePassword(data: { old_password: string; new_password: string }): Promise<void> {
@@ -172,29 +196,82 @@ class APIClient {
   // CV management methods
   async getCVs(page = 1, limit = 10): Promise<PaginatedResponse<CV>> {
     const params = new URLSearchParams({
-      page: page.toString(),
+      offset: ((page - 1) * limit).toString(),
       limit: limit.toString(),
     });
     
-    return this.request<PaginatedResponse<CV>>(`/v1/cvs/?${params}`);
+    const response = await this.request<{
+      success: boolean;
+      data: {
+        cvs: CV[];
+        pagination: {
+          total: number;
+          limit: number;
+          offset: number;
+          has_more: boolean;
+        };
+      };
+    }>(`/api/v1/cvs/?${params}`);
+    
+    return {
+      results: response.data.cvs,
+      count: response.data.pagination.total,
+      next: response.data.pagination.has_more ? `page=${page + 1}` : undefined,
+      previous: page > 1 ? `page=${page - 1}` : undefined,
+    };
   }
 
   async getCV(id: string): Promise<CV> {
-    return this.request<CV>(`/v1/cvs/${id}/`);
+    const response = await this.request<{
+      success: boolean;
+      data: {
+        cv: CV;
+      };
+    }>(`/api/v1/cvs/${id}/`);
+    
+    return response.data.cv;
   }
 
   async createCV(data: Partial<CV>): Promise<CV> {
-    return this.request<CV>('/api/v1/cvs/', {
+    const response = await this.request<{
+      success: boolean;
+      data: {
+        cv_id: string;
+        cv_data: any;
+      };
+      message: string;
+    }>('/api/v1/cvs/', {
       method: 'POST',
       body: JSON.stringify(data),
     });
+    
+    // Return a CV object that matches our frontend type
+    return {
+      id: response.data.cv_id,
+      ...response.data.cv_data,
+      ...data
+    } as CV;
   }
 
   async updateCV(id: string, data: Partial<CV>): Promise<CV> {
-    return this.request<CV>(`/v1/cvs/${id}/`, {
+    const response = await this.request<{
+      success: boolean;
+      data: {
+        cv_id: string;
+        cv_data: any;
+      };
+      message: string;
+    }>(`/api/v1/cvs/${id}/`, {
       method: 'PUT',
       body: JSON.stringify(data),
     });
+    
+    // Return a CV object that matches our frontend type
+    return {
+      id: response.data.cv_id,
+      ...response.data.cv_data,
+      ...data
+    } as CV;
   }
 
   async deleteCV(id: string): Promise<void> {

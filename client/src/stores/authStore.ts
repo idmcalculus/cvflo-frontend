@@ -92,6 +92,16 @@ export const useAuthStore = create<AuthState>()(
         user: state.user,
         isAuthenticated: state.isAuthenticated,
       }),
+      onRehydrateStorage: () => (state) => {
+        // When the store is rehydrated from localStorage, make sure the API client has the token
+        if (state?.isAuthenticated && state?.user) {
+          // The token should be available in localStorage if the user is authenticated
+          const token = localStorage.getItem('auth_token');
+          if (token) {
+            apiClient.setToken(token);
+          }
+        }
+      },
     }
   )
 );
