@@ -119,11 +119,17 @@ class APIClient {
     const response = await this.request<{
       success: boolean;
       data: {
-        user: User;
+        user_id: string;
+        email: string;
+        first_name: string;
+        last_name: string;
+        full_name: string;
+        is_email_verified: boolean;
+        last_login_at: string;
         access_token: string;
         refresh_token: string;
-        expires_in: number;
-        token_type: string;
+        created_at?: string;
+        updated_at?: string;
       };
       message: string;
     }>('/api/v1/auth/login/', {
@@ -133,7 +139,15 @@ class APIClient {
     
     this.setToken(response.data.access_token);
     return {
-      user: response.data.user,
+      user: {
+        id: response.data.user_id,
+        email: response.data.email,
+        first_name: response.data.first_name,
+        last_name: response.data.last_name,
+        is_email_verified: response.data.is_email_verified,
+        created_at: response.data.created_at || new Date().toISOString(),
+        updated_at: response.data.updated_at || response.data.last_login_at,
+      },
       token: response.data.access_token
     };
   }
