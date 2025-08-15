@@ -80,7 +80,7 @@ const TemplateSelector: React.FC<TemplateSelectorProps> = ({
     },
   ];
 
-  const displayTemplates = templates || mockTemplates;
+  const displayTemplates = Array.isArray(templates) ? templates : mockTemplates;
 
   return (
     <AnimatePresence>

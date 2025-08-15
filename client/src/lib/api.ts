@@ -281,7 +281,14 @@ class APIClient {
   }
 
   async getCVTemplates(): Promise<CVTemplate[]> {
-    return this.request<CVTemplate[]>('/api/v1/cvs/templates/');
+    const response = await this.request<{
+      success: boolean;
+      data: {
+        templates: CVTemplate[];
+      };
+    }>('/api/v1/cvs/templates/');
+    
+    return response.data.templates;
   }
 
   // PDF generation methods
