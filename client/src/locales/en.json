@@ -79,7 +79,7 @@
     "createAccount": "Create Account",
     "loginSubtitle": "Sign in to your account to continue",
     "registerSubtitle": "Create a new account to get started",
-    "forgotPassword": "Forgot Password?",
+    "forgotPasswordLink": "Forgot Password?",
     "rememberMe": "Remember me",
     "noAccount": "Don't have an account?",
     "alreadyHaveAccount": "Already have an account?",
