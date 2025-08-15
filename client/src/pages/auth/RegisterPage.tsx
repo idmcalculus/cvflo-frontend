@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -12,6 +12,7 @@ import { useAuthStore } from '../../stores/authStore';
 import Button from '../../components/ui/Button';
 import Input from '../../components/ui/Input';
 import Card from '../../components/ui/Card';
+import elegantOfficeImage from '@assets/generated_images/Elegant_professional_office_scene_e2da51ec.png';
 
 const registerSchema = z.object({
   first_name: z.string().min(1, 'First name is required'),
@@ -32,6 +33,7 @@ type RegisterForm = z.infer<typeof registerSchema>;
 
 const RegisterPage = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { register: registerUser, isAuthenticated, isLoading } = useAuthStore();
 
   const {
@@ -57,7 +59,8 @@ const RegisterPage = () => {
         email: data.email,
         password: data.password,
       });
-      toast.success(t('auth.registerSuccess'));
+      // Redirect to email confirmation page
+      navigate(`/email-confirmation?email=${encodeURIComponent(data.email)}`);
     } catch (error: any) {
       toast.error(error.message || t('auth.registerError'));
     }
@@ -88,11 +91,29 @@ const RegisterPage = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md"
-      >
+      <div className="w-full max-w-4xl grid lg:grid-cols-2 gap-8 items-center">
+        {/* Left side - Image */}
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="hidden lg:block"
+        >
+          <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+            <img 
+              src={elegantOfficeImage}
+              alt="Elegant professional office"
+              className="w-full h-[600px] object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+          </div>
+        </motion.div>
+
+        {/* Right side - Form */}
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="w-full max-w-md mx-auto lg:mx-0"
+        >
         <Card variant="glass" padding="xl">
           <div className="text-center mb-8">
             <motion.div
@@ -232,7 +253,8 @@ const RegisterPage = () => {
             </p>
           </div>
         </Card>
-      </motion.div>
+        </motion.div>
+      </div>
     </div>
   );
 };

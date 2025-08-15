@@ -97,6 +97,47 @@
     "passwordGood": "Good",
     "passwordStrong": "Strong",
     "passwordVeryStrong": "Very Strong",
+    "emailConfirmation": {
+      "title": "Check Your Email",
+      "subtitle": "We've sent a confirmation link to your email address",
+      "description": "Please check your email and click the confirmation link to activate your account. Don't forget to check your spam folder if you don't see it in your inbox.",
+      "emailSent": "Confirmation email sent to",
+      "checkSpam": "⚠️ Check your spam folder if you don't see the email",
+      "futureFeature": "🔮 Future versions will include smart email app navigation (Gmail, Outlook, Apple Mail, Yahoo Mail)",
+      "resendEmail": "Resend Email",
+      "backToLogin": "Back to Sign In",
+      "emailResent": "Confirmation email resent successfully!"
+    },
+    "forgotPassword": {
+      "title": "Reset Your Password",
+      "subtitle": "Enter your email address and we'll send you a reset link",
+      "emailLabel": "Email Address",
+      "sendResetLink": "Send Reset Link",
+      "backToLogin": "Back to Sign In",
+      "emailSent": "Reset link sent!",
+      "emailSentDescription": "If an account with that email exists, we've sent a password reset link.",
+      "checkEmail": "Please check your email for the reset link"
+    },
+    "resetPassword": {
+      "title": "Create New Password",
+      "subtitle": "Enter your new password below",
+      "newPassword": "New Password",
+      "confirmNewPassword": "Confirm New Password",
+      "updatePassword": "Update Password",
+      "passwordUpdated": "Password updated successfully!",
+      "invalidToken": "Invalid or expired reset link",
+      "passwordMismatch": "Passwords do not match"
+    },
+    "changePassword": {
+      "title": "Change Password",
+      "subtitle": "Update your account password",
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmNewPassword": "Confirm New Password",
+      "changePassword": "Change Password",
+      "passwordChanged": "Password changed successfully!",
+      "incorrectPassword": "Current password is incorrect"
+    },
     "demoCredentials": "Demo Credentials (for testing)"
   },
   "home": {

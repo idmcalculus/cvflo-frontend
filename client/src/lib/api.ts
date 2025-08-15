@@ -109,7 +109,7 @@ class APIClient {
   // Authentication methods
   async login(credentials: LoginCredentials): Promise<{ user: User; token: string }> {
     const response = await this.request<{ user: User; token: string }>(
-      '/v1/auth/login/',
+      '/api/v1/auth/login/',
       {
         method: 'POST',
         body: JSON.stringify(credentials),
@@ -122,7 +122,7 @@ class APIClient {
 
   async register(credentials: RegisterCredentials): Promise<{ user: User; token: string }> {
     const response = await this.request<{ user: User; token: string }>(
-      '/v1/auth/register/',
+      '/api/v1/auth/register/',
       {
         method: 'POST',
         body: JSON.stringify(credentials),
@@ -134,18 +134,18 @@ class APIClient {
   }
 
   async getProfile(): Promise<User> {
-    return this.request<User>('/v1/auth/profile/');
+    return this.request<User>('/api/v1/auth/profile/');
   }
 
   async changePassword(data: { old_password: string; new_password: string }): Promise<void> {
-    await this.request<void>('/v1/auth/change-password/', {
+    await this.request<void>('/api/v1/auth/change-password/', {
       method: 'POST',
       body: JSON.stringify(data),
     });
   }
 
   async verifyEmail(data: { token: string }): Promise<void> {
-    await this.request<void>('/v1/auth/verify-email/', {
+    await this.request<void>('/api/v1/auth/verify-email/', {
       method: 'POST',
       body: JSON.stringify(data),
     });
@@ -153,6 +153,20 @@ class APIClient {
 
   async logout(): Promise<void> {
     this.setToken(null);
+  }
+
+  async forgotPassword(data: { email: string }): Promise<void> {
+    await this.request<void>('/api/v1/auth/forgot-password/', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  }
+
+  async resetPassword(data: { token: string; password: string }): Promise<void> {
+    await this.request<void>('/api/v1/auth/reset-password/', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
   }
 
   // CV management methods
@@ -170,7 +184,7 @@ class APIClient {
   }
 
   async createCV(data: Partial<CV>): Promise<CV> {
-    return this.request<CV>('/v1/cvs/', {
+    return this.request<CV>('/api/v1/cvs/', {
       method: 'POST',
       body: JSON.stringify(data),
     });
@@ -190,7 +204,7 @@ class APIClient {
   }
 
   async getCVTemplates(): Promise<CVTemplate[]> {
-    return this.request<CVTemplate[]>('/v1/cvs/templates/');
+    return this.request<CVTemplate[]>('/api/v1/cvs/templates/');
   }
 
   // PDF generation methods
@@ -207,7 +221,7 @@ class APIClient {
     cv_id: string;
     template: string;
   }): Promise<PDFDocument> {
-    return this.request<PDFDocument>('/v1/pdfs/', {
+    return this.request<PDFDocument>('/api/v1/pdfs/', {
       method: 'POST',
       body: JSON.stringify(data),
     });
@@ -217,7 +231,7 @@ class APIClient {
     cv_id: string;
     template: string;
   }): Promise<{ html: string }> {
-    return this.request<{ html: string }>('/v1/pdfs/generate-preview/', {
+    return this.request<{ html: string }>('/api/v1/pdfs/generate-preview/', {
       method: 'POST',
       body: JSON.stringify(data),
     });
@@ -227,23 +241,23 @@ class APIClient {
     html: string;
     template: string;
   }): Promise<PDFDocument> {
-    return this.request<PDFDocument>('/v1/pdfs/generate-pdf-from-html/', {
+    return this.request<PDFDocument>('/api/v1/pdfs/generate-pdf-from-html/', {
       method: 'POST',
       body: JSON.stringify(data),
     });
   }
 
   async getPDFTemplates(): Promise<CVTemplate[]> {
-    return this.request<CVTemplate[]>('/v1/pdfs/templates/');
+    return this.request<CVTemplate[]>('/api/v1/pdfs/templates/');
   }
 
   async checkPDFHealth(): Promise<{ status: string }> {
-    return this.request<{ status: string }>('/v1/pdfs/health/');
+    return this.request<{ status: string }>('/api/v1/pdfs/health/');
   }
 
   // Health check
   async getHealth(): Promise<{ status: string; timestamp: string }> {
-    return this.request<{ status: string; timestamp: string }>('/v1/health/');
+    return this.request<{ status: string; timestamp: string }>('/api/v1/health/');
   }
 }
 

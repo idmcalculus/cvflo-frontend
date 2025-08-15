@@ -1,0 +1,31 @@
+You are a frontend developer working on a web application that needs several improvements and new features implemented. Below is the complete API reference documentation and specific requirements that need to be addressed.
+
+Current Issues to Fix:
+
+API URL Correction: All API endpoints are currently using incorrect URLs. The correct base URL should be http://localhost:8000/api/v1/ instead of http://localhost:8000/v1/. Update the login URL from http://localhost:8000/v1/auth/login/ to http://localhost:8000/api/v1/auth/login/ and apply this correction to all other API routes.
+New Features to Implement:
+2. Email Confirmation Page: Create a page that displays after successful account creation, informing users that a confirmation email has been sent. Include instructions to check their spam folder. Add a note that future versions will include smart email navigation to open preferred email apps (Gmail, Outlook, Apple Mail, Yahoo Mail).
+
+Password Management Pages: Implement three separate pages:
+Forgot password page (initial form submission)
+Reset password page (accessed via email link)
+Change password page (located in user settings/profile)
+UI/UX Improvements:
+4. Dark Mode Enhancement: Improve text and icon colours in dark mode for better readability and user experience. Current colours blend too much with the background and need better contrast.
+
+Internationalisation: Enhance language support by ensuring all UI elements change language appropriately, including:
+
+Button texts
+Navigation links
+All sections on the landing page
+Visual Enhancement: Add relevant Unsplash images to the sign-up and sign-in pages to make them more visually appealing and engaging.
+
+Deliverables Expected:
+
+Updated API integration with correct endpoints
+Functional email confirmation flow
+Complete password management system
+Improved dark mode styling
+Enhanced internationalisation implementation
+Visually enhanced authentication pages
+Please implement these changes systematically, ensuring each feature is fully functional and follows modern web development best practices.
